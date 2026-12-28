@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /blogs/{blogId} {
+      // Public can read if the blog is published
+      allow read: if resource.data.published == true || request.auth.uid == "ADMIN_UID_HERE";
+      
+      // Only the admin (you) can write, update, or delete
+      allow write: if request.auth != null && request.auth.uid == "ADMIN_UID_HERE";
+    }
+  }
+}
